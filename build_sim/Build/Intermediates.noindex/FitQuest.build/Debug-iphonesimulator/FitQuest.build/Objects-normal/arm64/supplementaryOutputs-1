@@ -1,0 +1,23 @@
+{
+  "/Users/josh/Claude Code Projects/FitQuest/FitQuest/Models/DailyLog.swift" : {
+    "const-values" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/DailyLog.swiftconstvalues",
+    "dependencies" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/DailyLog.d",
+    "diagnostics" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/DailyLog.dia",
+    "object" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/DailyLog.o",
+    "swift-dependencies" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/DailyLog.swiftdeps"
+  },
+  "/Users/josh/Claude Code Projects/FitQuest/FitQuest/Support/Achievements.swift" : {
+    "const-values" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/Achievements.swiftconstvalues",
+    "dependencies" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/Achievements.d",
+    "diagnostics" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/Achievements.dia",
+    "object" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/Achievements.o",
+    "swift-dependencies" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/Achievements.swiftdeps"
+  },
+  "/Users/josh/Claude Code Projects/FitQuest/FitQuest/System/CompletionEffects.swift" : {
+    "const-values" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/CompletionEffects.swiftconstvalues",
+    "dependencies" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/CompletionEffects.d",
+    "diagnostics" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/CompletionEffects.dia",
+    "object" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/CompletionEffects.o",
+    "swift-dependencies" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/CompletionEffects.swiftdeps"
+  }
+}

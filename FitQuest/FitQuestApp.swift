@@ -1,0 +1,196 @@
+import SwiftUI
+import SwiftData
+
+@main
+struct FitQuestApp: App {
+    let container: ModelContainer
+
+    // The auth seam. To go live, swap the backend here — and nothing else changes:
+    //   AuthController(backend: SupabaseAuthBackend(url: ..., anonKey: ...))
+    @State private var auth = AuthController(backend: LocalAuthBackend())
+
+    init() {
+        do {
+            container = try ModelContainer(
+                for: Exercise.self, ExerciseSet.self, DailyLog.self, UserProgress.self, InventoryItem.self
+            )
+        } catch {
+            fatalError("Failed to create ModelContainer: \(error)")
+        }
+        SeedData.bootstrap(container.mainContext)
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            MainShell()
+                .environment(auth)
+                .task { await auth.restore() }
+                .systemEventHost()
+                .preferredColorScheme(.dark)
+        }
+        .modelContainer(container)
+    }
+}
+
+enum SystemTab: String, CaseIterable, Identifiable {
+    case today, status
+    var id: String { rawValue }
+    var title: String { self == .today ? "Quest" : "Status" }
+    var icon: String { self == .today ? "checklist" : "chart.bar.doc.horizontal.fill" }
+}
+
+/// Root scene: the void + ambient particles behind a window that swaps between
+/// the Quest and Status screens, with a custom System nav bar.
+struct MainShell: View {
+    @Environment(SystemEvents.self) private var events
+    @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
+    @Query private var progressList: [UserProgress]
+
+    @State private var tab: SystemTab = .today
+    @State private var lastLevel: Int?
+    @State private var routineOpen = false
+    @AppStorage("didOnboarding_v2") private var hasOnboarded = false
+
+    private var progress: UserProgress? { progressList.first }
+
+    var body: some View {
+        ZStack {
+            Sys.voidBackground
+            SystemGridTexture().ignoresSafeArea()
+            ParticleField().ignoresSafeArea()
+
+            VStack(spacing: 0) {
+                ZStack {
+                    switch tab {
+                    case .today:  TodayView(openRoutine: { routineOpen = true })
+                    case .status: ProgressDashboardView()
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .transition(.asymmetric(
+                    insertion: .scale(scale: 0.96).combined(with: .opacity),
+                    removal: .scale(scale: 1.02).combined(with: .opacity)
+                ))
+                .id(tab)
+
+                SystemTabBar(selection: $tab)
+            }
+
+            // Custom right-side routine drawer (above the tab bar).
+            RoutineDrawer(isOpen: $routineOpen)
+
+            // First-launch onboarding takes over the whole screen.
+            if !hasOnboarded {
+                OnboardingView { name in
+                    let p = SeedData.ensureUserProgress(context)
+                    p.playerName = name
+                    try? context.save()
+                    withAnimation(.easeInOut(duration: 0.4)) { hasOnboarded = true }
+                }
+                .transition(.opacity)
+                .zIndex(50)
+            }
+        }
+        .animation(.spring(response: 0.4, dampingFraction: 0.8), value: tab)
+        .onChange(of: progress?.level) { _, newLevel in
+            handleLevelChange(newLevel)
+        }
+        .onAppear {
+            lastLevel = progress?.level
+            SoundManager.shared.start()
+            if hasOnboarded {
+                grantDailyChestIfNeeded()
+                scheduleWelcomeBack()
+            }
+        }
+        .onChange(of: scenePhase) { old, new in
+            if new == .active && old == .background && hasOnboarded {
+                scheduleWelcomeBack()
+            }
+            // Persist durably when leaving the foreground (we skip per-tap saves
+            // for performance and rely on autosave + this).
+            if new != .active {
+                try? context.save()
+            }
+        }
+    }
+
+    /// Greets a returning Player (after first-launch onboarding) on each open.
+    private func scheduleWelcomeBack() {
+        let name = (progress?.playerName).flatMap { $0.isEmpty ? nil : $0 } ?? "Player"
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+            events.notify(SystemMessage(
+                title: "Notification",
+                body: "Welcome back, \(name). Your daily quest awaits.",
+                confirmLabel: "Enter"
+            ))
+        }
+    }
+
+    private func handleLevelChange(_ newLevel: Int?) {
+        guard let newLevel, let previous = lastLevel else {
+            lastLevel = newLevel
+            return
+        }
+        if newLevel > previous {
+            events.celebrateLevelUp(to: newLevel)
+            if let progress {
+                let gained = newLevel - previous
+                progress.availableStatPoints += gained * UserProgress.statPointsPerLevel
+                progress.specialChests += gained   // a Special chest per level gained
+            }
+        }
+        lastLevel = newLevel
+    }
+
+    /// Grants one Normal chest on the first open of each calendar day.
+    private func grantDailyChestIfNeeded() {
+        guard let progress else { return }
+        let today = Calendar.current.startOfDay(for: .now)
+        if let last = progress.lastDailyChestDate,
+           Calendar.current.startOfDay(for: last) >= today { return }
+        progress.normalChests += 1
+        progress.lastDailyChestDate = today
+    }
+}
+
+/// Two-slot holographic nav bar.
+struct SystemTabBar: View {
+    @Binding var selection: SystemTab
+
+    var body: some View {
+        HStack(spacing: 10) {
+            ForEach(SystemTab.allCases) { item in
+                let active = selection == item
+                Button {
+                    Haptic.tap()
+                    SoundManager.shared.play(.tabSwitch)
+                    selection = item
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: item.icon)
+                        Text(item.title.uppercased())
+                            .font(Sys.mono(12, weight: .bold))
+                            .tracking(2)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .foregroundStyle(active ? Color(red: 0.02, green: 0.05, blue: 0.1) : Sys.textDim)
+                    .background {
+                        let shape = AngularCutRect(cut: 8)
+                        ZStack {
+                            shape.fill(active ? Sys.accent.opacity(0.9) : Sys.accent.opacity(0.06))
+                            shape.stroke(Sys.accent.opacity(active ? 1 : 0.4), lineWidth: 1)
+                        }
+                        .systemGlow(Sys.accent, radius: active ? 10 : 0, intensity: active ? 0.8 : 0)
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 10)
+        .padding(.bottom, 6)
+    }
+}

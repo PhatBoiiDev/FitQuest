@@ -1,0 +1,23 @@
+{
+  "/Users/josh/Claude Code Projects/FitQuest/FitQuest/System/LevelUpOverlay.swift" : {
+    "const-values" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/LevelUpOverlay.swiftconstvalues",
+    "dependencies" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/LevelUpOverlay.d",
+    "diagnostics" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/LevelUpOverlay.dia",
+    "object" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/LevelUpOverlay.o",
+    "swift-dependencies" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/LevelUpOverlay.swiftdeps"
+  },
+  "/Users/josh/Claude Code Projects/FitQuest/FitQuest/System/ParticleField.swift" : {
+    "const-values" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/ParticleField.swiftconstvalues",
+    "dependencies" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/ParticleField.d",
+    "diagnostics" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/ParticleField.dia",
+    "object" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/ParticleField.o",
+    "swift-dependencies" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/ParticleField.swiftdeps"
+  },
+  "/Users/josh/Claude Code Projects/FitQuest/FitQuest/Views/OnboardingView.swift" : {
+    "const-values" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/OnboardingView.swiftconstvalues",
+    "dependencies" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/OnboardingView.d",
+    "diagnostics" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/OnboardingView.dia",
+    "object" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/OnboardingView.o",
+    "swift-dependencies" : "/Users/josh/Claude Code Projects/FitQuest/build_sim/Build/Intermediates.noindex/FitQuest.build/Debug-iphonesimulator/FitQuest.build/Objects-normal/arm64/OnboardingView.swiftdeps"
+  }
+}

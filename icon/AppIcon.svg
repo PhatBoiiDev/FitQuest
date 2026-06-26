@@ -1,0 +1,55 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="44%" r="62%">
+      <stop offset="0%" stop-color="#0c2a44" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#06121f" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000307" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1AC7FF" stop-opacity="0.40"/>
+      <stop offset="55%" stop-color="#1AC7FF" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#1AC7FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="chevGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#AEEFFF"/>
+      <stop offset="100%" stop-color="#13BEFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Void background -->
+  <rect width="1024" height="1024" fill="#000307"/>
+  <rect width="1024" height="1024" fill="url(#bgGlow)"/>
+
+  <!-- Glow bloom behind the mark -->
+  <ellipse cx="512" cy="515" rx="330" ry="300" fill="url(#cyanHalo)"/>
+
+  <!-- System corner brackets (glow + crisp line) -->
+  <g fill="none" stroke="#1AC7FF" stroke-linecap="square">
+    <g stroke-opacity="0.28" stroke-width="30">
+      <path d="M96,246 V96 H246"/>
+      <path d="M778,96 H928 V246"/>
+      <path d="M928,778 V928 H778"/>
+      <path d="M246,928 H96 V778"/>
+    </g>
+    <g stroke-opacity="0.9" stroke-width="15">
+      <path d="M96,246 V96 H246"/>
+      <path d="M778,96 H928 V246"/>
+      <path d="M928,778 V928 H778"/>
+      <path d="M246,928 H96 V778"/>
+    </g>
+  </g>
+
+  <!-- Double level-up chevron -->
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- soft bloom -->
+    <g stroke="#1AC7FF" stroke-opacity="0.22" stroke-width="116">
+      <path d="M315,470 L512,330 L709,470"/>
+      <path d="M315,700 L512,560 L709,700"/>
+    </g>
+    <!-- bright mark -->
+    <g stroke="url(#chevGrad)" stroke-width="72">
+      <path d="M315,470 L512,330 L709,470"/>
+      <path d="M315,700 L512,560 L709,700"/>
+    </g>
+  </g>
+</svg>

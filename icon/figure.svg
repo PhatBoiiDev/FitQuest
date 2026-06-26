@@ -1,0 +1,88 @@
+<svg width="300" height="620" viewBox="0 0 300 620" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Right half of the body silhouette (head-top -> around right side & leg -> crotch -> up centerline). -->
+    <path id="silR" d="
+      M150,16
+      C168,16 178,30 178,50
+      C178,68 173,83 160,93
+      L156,100 L154,114
+      C172,117 198,125 212,146
+      C225,159 226,183 218,202
+      C214,225 210,245 204,263
+      C200,292 196,319 191,341
+      C193,354 193,369 185,375
+      C180,379 174,373 172,362
+      C176,335 180,306 182,278
+      C184,253 186,229 188,203
+      C189,183 188,163 184,150
+      C181,160 178,182 175,208
+      C171,238 165,263 161,287
+      C160,297 160,304 162,313
+      C166,327 173,336 178,348
+      C184,363 186,383 182,405
+      C179,433 175,454 171,472
+      C169,483 169,490 167,500
+      C165,522 163,547 161,568
+      L159,576
+      C163,585 181,589 190,590
+      L190,599 L156,599
+      C151,599 150,594 150,585
+      C150,560 153,521 153,491
+      C153,470 150,440 148,410
+      C147,390 148,373 150,361
+      L150,16 Z"/>
+
+    <!-- Right-half muscle definition lines (mirrored for the left). -->
+    <g id="linesR" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- pec crease -->
+      <path d="M150,141 C140,143 118,147 110,159 C121,179 138,197 150,201"/>
+      <!-- deltoid cap -->
+      <path d="M193,150 C205,156 211,169 210,182"/>
+      <!-- bicep -->
+      <path d="M204,206 C200,223 198,239 199,253"/>
+      <!-- forearm -->
+      <path d="M193,277 C191,301 189,321 188,336"/>
+      <!-- oblique -->
+      <path d="M170,300 C164,312 158,322 156,333"/>
+      <!-- serratus / lat hint -->
+      <path d="M176,215 C170,222 165,230 163,240"/>
+      <!-- quad: vastus lateralis -->
+      <path d="M179,362 C183,388 181,422 175,452"/>
+      <!-- quad: rectus femoris -->
+      <path d="M160,366 C162,396 160,431 167,461"/>
+      <!-- quad: vastus medialis (teardrop) -->
+      <path d="M152,400 C150,425 153,445 159,457"/>
+      <!-- knee -->
+      <path d="M157,468 C163,470 169,473 170,478"/>
+      <!-- shin / tibialis -->
+      <path d="M160,502 C158,527 157,549 160,566"/>
+    </g>
+  </defs>
+
+  <!-- Silhouette fill (faint) -->
+  <g fill="#ffffff" fill-opacity="0.16">
+    <use href="#silR"/>
+    <use href="#silR" transform="matrix(-1,0,0,1,300,0)"/>
+  </g>
+
+  <!-- Silhouette outline -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.95" stroke-width="2.4" stroke-linejoin="round">
+    <use href="#silR"/>
+    <use href="#silR" transform="matrix(-1,0,0,1,300,0)"/>
+  </g>
+
+  <!-- Muscle lines -->
+  <g stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.7">
+    <use href="#linesR"/>
+    <use href="#linesR" transform="matrix(-1,0,0,1,300,0)"/>
+  </g>
+
+  <!-- Centerline details (drawn once, on the seam) -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.7" stroke-linecap="round">
+    <path d="M150,139 L150,205"/>             <!-- sternum -->
+    <path d="M150,208 L150,300"/>             <!-- linea alba -->
+    <path d="M126,233 Q150,239 174,233"/>     <!-- ab line 1 -->
+    <path d="M124,259 Q150,265 176,259"/>     <!-- ab line 2 -->
+    <path d="M126,284 Q150,289 174,284"/>     <!-- ab line 3 -->
+  </g>
+</svg>
