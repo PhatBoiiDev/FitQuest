@@ -6,6 +6,9 @@
 .env.local
 *.key
 
+# Supabase credentials (copy Secrets.example.plist → Secrets.plist and fill in)
+FitQuest/Backend/Secrets.plist
+
 # Logs
 *.logs
 

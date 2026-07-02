@@ -5,6 +5,8 @@ import SwiftData
 struct ProgressDashboardView: View {
     @Environment(SystemEvents.self) private var events
     @Environment(\.modelContext) private var context
+    @Environment(AuthController.self) private var auth
+    @AppStorage("auth.continueOffline") private var continueOffline = false
     @Query private var progressList: [UserProgress]
     @Query private var logs: [DailyLog]
     @Query(sort: \InventoryItem.dateObtained, order: .reverse) private var inventory: [InventoryItem]
@@ -67,6 +69,9 @@ struct ProgressDashboardView: View {
                 statsPanel
                 achievementsPanel
                 inventoryPanel
+                if let user = auth.currentUser {
+                    accountPanel(user)
+                }
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
@@ -362,6 +367,39 @@ struct ProgressDashboardView: View {
         ))
     }
 
+    // MARK: - Account
+
+    /// Shown only when signed in: who the session belongs to + SIGN OUT.
+    private func accountPanel(_ user: AuthUser) -> some View {
+        SystemPanel(title: "Account") {
+            HStack(spacing: 12) {
+                Image(systemName: "person.crop.circle.fill")
+                    .font(.system(size: 20))
+                    .foregroundStyle(Sys.accent)
+                    .systemGlow(Sys.accent, radius: 5, intensity: 0.6)
+                    .frame(width: 30)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(user.email ?? user.displayName ?? "Player")
+                        .font(Sys.mono(12, weight: .bold))
+                        .foregroundStyle(Sys.text)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    Text(user.provider == .google ? "GOOGLE LINK" : "EMAIL LINK")
+                        .font(Sys.mono(10)).tracking(1)
+                        .foregroundStyle(Sys.textDim)
+                }
+                Spacer()
+                Button("SIGN OUT") {
+                    Task {
+                        await auth.signOut()
+                        continueOffline = false   // return to the login gate
+                    }
+                }
+                .buttonStyle(.system())
+            }
+        }
+    }
+
     private var divider: some View {
         Rectangle()
             .fill(Sys.accent.opacity(0.15))
@@ -474,4 +512,5 @@ private struct BadgeCell: View {
     }
     .modelContainer(PreviewData.container)
     .environment(SystemEvents())
+    .environment(AuthController(backend: LocalAuthBackend()))
 }
