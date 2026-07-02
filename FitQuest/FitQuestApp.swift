@@ -5,9 +5,10 @@ import SwiftData
 struct FitQuestApp: App {
     let container: ModelContainer
 
-    // The auth seam. To go live, swap the backend here — and nothing else changes:
-    //   AuthController(backend: SupabaseAuthBackend(url: ..., anonKey: ...))
-    @State private var auth = AuthController(backend: LocalAuthBackend())
+    // The auth seam. SupabaseAuthBackend reads credentials from Secrets.plist
+    // (see SupabaseConfig); without them, online actions surface .notConfigured
+    // and the offline path still works.
+    @State private var auth = AuthController(backend: SupabaseAuthBackend())
 
     // The sync seam. With LocalSyncBackend this is a guaranteed no-op; to go
     // live swap in: SyncController(backend: SupabaseSyncBackend(url: ..., anonKey: ...))
@@ -27,10 +28,13 @@ struct FitQuestApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MainShell()
+            AuthGateView()
                 .environment(auth)
                 .environment(sync)
                 .task { await auth.restore() }
+                .onOpenURL { url in
+                    Task { await auth.handleOpenURL(url) }
+                }
                 .systemEventHost()
                 .preferredColorScheme(.dark)
                 .onChange(of: scenePhase) { _, phase in

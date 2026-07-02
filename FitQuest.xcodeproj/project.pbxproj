@@ -12,6 +12,7 @@
 		0C4E47D8B16275858B2DB280 /* SeedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D15BA2B5BFF2ABCF144929D /* SeedData.swift */; };
 		1114A71677569B8C228831AC /* ParticleField.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A8116113DD3AA50CCBB6D6 /* ParticleField.swift */; };
 		11436C305C390114976090A6 /* ProgressDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43A358479E0884624E5F555A /* ProgressDashboardView.swift */; };
+		198203DEE1C48E1FA7E904E8 /* SupabaseConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3D0D969A1D9157EB7431C8A /* SupabaseConfig.swift */; };
 		1ACA1706872833376A586508 /* StreakFlame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C84EB51573CDF6CED1B7946 /* StreakFlame.swift */; };
 		1F7ABB6986D81E2606CE5847 /* Achievements.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9EFA1B418A4B2521C718D5 /* Achievements.swift */; };
 		215C5D67D43AB3137F156F3F /* ProgressManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD5B1A3A6F19CF663ED43A5F /* ProgressManager.swift */; };
@@ -23,6 +24,7 @@
 		35FD6729B4E5F28247043742 /* SystemPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84152BBEBB97EAB886A1E48 /* SystemPanel.swift */; };
 		5254374FC43928057134CA90 /* openMenu.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 55576E3A5E138FDDF93D88CA /* openMenu.mp3 */; };
 		5509C0BC70409843B9651CD7 /* tap.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 51802058B4A05A10CE1A9861 /* tap.mp3 */; };
+		57572E556D6D2255774BEBC1 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7953CEF0B246CBB00A9D235 /* LoginView.swift */; };
 		5C68C95B23355FA289FF9988 /* complete.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = FBEDBA302E4578E9E8080CD4 /* complete.mp3 */; };
 		5F77D97351E0D399083C4390 /* SystemEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70862F253F423D06A22771D6 /* SystemEffects.swift */; };
 		60BB03D9A0EE1439085015F7 /* SyncController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7D95339D6CA7C1FD69FEA43 /* SyncController.swift */; };
@@ -57,6 +59,7 @@
 		F0EAB8023E97F01A52BDF913 /* StreakSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A67B00F01215E1C8C9070DA2 /* StreakSystem.swift */; };
 		F2A16952B38C44D50B0CA1E1 /* SystemComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DCC4906E4C3BE6E05EB1EA4 /* SystemComponents.swift */; };
 		F3C81C71A7CBC7BDA5D85B12 /* FitQuestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCBAF3CEF28409837528C05E /* FitQuestApp.swift */; };
+		F48A2E64FFE05142FCB7BD93 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = B14C786F1188A2E836F1F0FB /* Supabase */; };
 		F5B8A582602A2DD7E83F2796 /* RoutineDrawer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13A2A3B3E1745579B1C64F6E /* RoutineDrawer.swift */; };
 		FA8EAB75FC885BD1F564B969 /* ExerciseSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B121332E7F69CE1F4E83AA79 /* ExerciseSet.swift */; };
 		FDF64C913D5108E80871BA5B /* SystemTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E63E8B44F50BED5F09075279 /* SystemTheme.swift */; };
@@ -96,6 +99,7 @@
 		919D8ADFFD851CD837659273 /* levelUp.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = levelUp.mp3; sourceTree = "<group>"; };
 		946EE8AFA2BEF3368E571568 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A67B00F01215E1C8C9070DA2 /* StreakSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakSystem.swift; sourceTree = "<group>"; };
+		A7953CEF0B246CBB00A9D235 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		A890191D4970978ECD98E21B /* ItemCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemCatalog.swift; sourceTree = "<group>"; };
 		AD8E1C9E7A41278D6850F91A /* tabSwitch.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = tabSwitch.mp3; sourceTree = "<group>"; };
 		B121332E7F69CE1F4E83AA79 /* ExerciseSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseSet.swift; sourceTree = "<group>"; };
@@ -112,14 +116,27 @@
 		D3D101C4D1EB4F1CF7682B10 /* ChestSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChestSystem.swift; sourceTree = "<group>"; };
 		DCBAF3CEF28409837528C05E /* FitQuestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FitQuestApp.swift; sourceTree = "<group>"; };
 		E2F15DC7C98CBE58985F666D /* SyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncService.swift; sourceTree = "<group>"; };
+		E3D0D969A1D9157EB7431C8A /* SupabaseConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseConfig.swift; sourceTree = "<group>"; };
 		E558E5653408ED9428A51A3B /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		E63E8B44F50BED5F09075279 /* SystemTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemTheme.swift; sourceTree = "<group>"; };
 		E7D95339D6CA7C1FD69FEA43 /* SyncController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncController.swift; sourceTree = "<group>"; };
+		F254FFA324C53D1976A141F9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F34DB81EF459150ED4134B9B /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		F6A8116113DD3AA50CCBB6D6 /* ParticleField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParticleField.swift; sourceTree = "<group>"; };
 		F6ABEE6DD2F10959A8519C3E /* notify.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = notify.mp3; sourceTree = "<group>"; };
 		FBEDBA302E4578E9E8080CD4 /* complete.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = complete.mp3; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7EBF7EB8B4D465F4B7FE36E3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F48A2E64FFE05142FCB7BD93 /* Supabase in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		05A1E66622226419BEC69E8A /* Backend */ = {
@@ -128,6 +145,7 @@
 				B992B0B108AE67920CD2E760 /* AuthService.swift */,
 				4E5FEB59897DAD336DF5E927 /* LocalAuthBackend.swift */,
 				B5D6739380CF4226F46A0453 /* SupabaseAuthBackend.swift */,
+				E3D0D969A1D9157EB7431C8A /* SupabaseConfig.swift */,
 				0EFA8624147488C1177A36DB /* SupabaseSyncBackend.swift */,
 				E7D95339D6CA7C1FD69FEA43 /* SyncController.swift */,
 				C85D1DF2B3D4F2DA5D2134E6 /* SyncReconciler.swift */,
@@ -168,6 +186,7 @@
 		3E606AB989460FF642D2C83C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				F254FFA324C53D1976A141F9 /* Info.plist */,
 				BAD1E8CB34F1EA0053A48E27 /* items_README.txt */,
 				C1D61B98BD2AC6DFA13F196F /* items.json */,
 			);
@@ -239,6 +258,7 @@
 		E2B391E29E5B7BFD71C59499 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				A7953CEF0B246CBB00A9D235 /* LoginView.swift */,
 				E558E5653408ED9428A51A3B /* OnboardingView.swift */,
 				43A358479E0884624E5F555A /* ProgressDashboardView.swift */,
 				13A2A3B3E1745579B1C64F6E /* RoutineDrawer.swift */,
@@ -264,6 +284,8 @@
 			buildPhases = (
 				EFDCA84DC69A4C304F603EAC /* Sources */,
 				0F044043E0267BD6F0C5EACE /* Resources */,
+				7EBF7EB8B4D465F4B7FE36E3 /* Frameworks */,
+				7D971C4E79425C95CDAFBBE3 /* Copy Secrets.plist (optional) */,
 			);
 			buildRules = (
 			);
@@ -271,6 +293,7 @@
 			);
 			name = FitQuest;
 			packageProductDependencies = (
+				B14C786F1188A2E836F1F0FB /* Supabase */,
 			);
 			productName = FitQuest;
 			productReference = 1FE05D7E698E2F654452298B /* FitQuest.app */;
@@ -300,6 +323,9 @@
 			);
 			mainGroup = EC3AC42DECE473CED23AA1FA;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				06215C24C9D3960C9A6C5C22 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 7614F1F2D9D6C48397FC84C5 /* Products */;
 			projectDirPath = "";
@@ -333,6 +359,28 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		7D971C4E79425C95CDAFBBE3 /* Copy Secrets.plist (optional) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Secrets.plist (optional)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "SECRETS=\"$SRCROOT/FitQuest/Backend/Secrets.plist\"\nDEST=\"$BUILT_PRODUCTS_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\nif [ -f \"$SECRETS\" ]; then\n  cp \"$SECRETS\" \"$DEST/Secrets.plist\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		EFDCA84DC69A4C304F603EAC /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -353,6 +401,7 @@
 				B5CED3EDCF799002726B459E /* ItemCatalog.swift in Sources */,
 				AFF434769C51223290965FF8 /* LevelUpOverlay.swift in Sources */,
 				DF409FACF263821DC17BE5D0 /* LocalAuthBackend.swift in Sources */,
+				57572E556D6D2255774BEBC1 /* LoginView.swift in Sources */,
 				E9BB8C085321651B2D569758 /* OnboardingView.swift in Sources */,
 				225F0486D6F8003C1FDC92A5 /* PanelAtmosphere.swift in Sources */,
 				1114A71677569B8C228831AC /* ParticleField.swift in Sources */,
@@ -365,6 +414,7 @@
 				1ACA1706872833376A586508 /* StreakFlame.swift in Sources */,
 				F0EAB8023E97F01A52BDF913 /* StreakSystem.swift in Sources */,
 				A799AE1E136DF420834BFE40 /* SupabaseAuthBackend.swift in Sources */,
+				198203DEE1C48E1FA7E904E8 /* SupabaseConfig.swift in Sources */,
 				9F1AF7072AE901815A38FA14 /* SupabaseSyncBackend.swift in Sources */,
 				60BB03D9A0EE1439085015F7 /* SyncController.swift in Sources */,
 				32ECE60F0E8695CD92E3B9D6 /* SyncReconciler.swift in Sources */,
@@ -460,6 +510,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FitQuest/Resources/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -482,6 +533,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FitQuest/Resources/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -578,6 +630,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		06215C24C9D3960C9A6C5C22 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B14C786F1188A2E836F1F0FB /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 06215C24C9D3960C9A6C5C22 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 538B89940CA7510E6AE3079C /* Project object */;
 }
