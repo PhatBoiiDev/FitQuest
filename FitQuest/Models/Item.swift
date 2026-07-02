@@ -19,6 +19,8 @@ struct Item: Codable, Identifiable, Hashable {
     let description: String
     /// SF Symbol name; falls back to a generic cube if omitted in JSON.
     let icon: String?
+    /// Maximum copies that can be held at once (nil/omitted = unlimited).
+    let maxStack: Int?
 
     var symbol: String { icon ?? "cube.fill" }
 }

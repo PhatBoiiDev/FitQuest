@@ -2,7 +2,7 @@
   { "id": "sample_e", "name": "Cracked Trinket",   "tier": "E", "icon": "circle.dotted",      "description": "A worn trinket of little value. (Sample item — edit or replace these in items.json.)" },
   { "id": "sample_d", "name": "Iron Charm",        "tier": "D", "icon": "diamond",            "description": "A simple iron charm. (Sample item.)" },
   { "id": "sample_c", "name": "Hunter's Token",    "tier": "C", "icon": "hexagon",            "description": "A token carried by registered hunters. (Sample item.)" },
-  { "id": "sample_b", "name": "Mana Crystal",      "tier": "B", "icon": "seal",               "description": "A crystal humming with faint energy. (Sample item.)" },
+  { "id": "chrono_shard", "name": "Chrono Shard",  "tier": "B", "icon": "hourglass", "maxStack": 3, "description": "A splinter of crystallized time. Should the Player miss a single day of training, the shard shatters on its own to preserve the streak. One shard covers one missed day. Holds up to 3." },
   { "id": "sample_a", "name": "Knight's Sigil",    "tier": "A", "icon": "shield.lefthalf.filled", "description": "The sigil of an elite knight. (Sample item.)" },
   { "id": "sample_s", "name": "Monarch's Relic",   "tier": "S", "icon": "crown.fill",         "description": "A relic of overwhelming power. (Sample item.)" }
 ]

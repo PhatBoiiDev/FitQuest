@@ -30,17 +30,36 @@ struct TodayView: View {
     private func toggle(_ exercise: Exercise) {
         manager.toggle(exercise)
         let unlocked = manager.evaluateAchievements()
-        guard !unlocked.isEmpty else { return }
-        progress?.specialChests += unlocked.count   // a Special chest per achievement
-        let totalBonus = unlocked.reduce(0) { $0 + $1.bonusXP }
-        let body = unlocked.count == 1
-            ? "\(unlocked[0].title) — \(unlocked[0].detail). Reward: +\(unlocked[0].bonusXP) EXP"
-            : "Unlocked \(unlocked.count) achievements (+\(totalBonus) EXP): " + unlocked.map(\.title).joined(separator: ", ")
+        if !unlocked.isEmpty {
+            progress?.specialChests += unlocked.count   // a Special chest per achievement
+            let totalBonus = unlocked.reduce(0) { $0 + $1.bonusXP }
+            let body = unlocked.count == 1
+                ? "\(unlocked[0].title) — \(unlocked[0].detail). Reward: +\(unlocked[0].bonusXP) EXP"
+                : "Unlocked \(unlocked.count) achievements (+\(totalBonus) EXP): " + unlocked.map(\.title).joined(separator: ", ")
+            events.notify(SystemMessage(
+                title: "Achievement Unlocked",
+                body: body,
+                accent: unlocked.count == 1 ? unlocked[0].color : Sys.gold,
+                confirmLabel: "Nice"
+            ))
+        }
+        notifyStreakMilestones(manager.evaluateStreakMilestones())
+    }
+
+    /// Announces newly-reached one-time streak milestones, System-style.
+    private func notifyStreakMilestones(_ milestones: [StreakSystem.Milestone]) {
+        guard let top = milestones.max(by: { $0.days < $1.days }) else { return }
+        let chests = milestones.reduce(0) { $0 + $1.specialChests }
+        let statPoints = milestones.reduce(0) { $0 + $1.statPoints }
+        let bonusXP = milestones.reduce(0) { $0 + $1.bonusXP }
+        var rewards: [String] = []
+        if chests > 0 { rewards.append("+\(chests) Special Chest\(chests == 1 ? "" : "s")") }
+        if statPoints > 0 { rewards.append("+\(statPoints) Stat Points") }
+        if bonusXP > 0 { rewards.append("+\(bonusXP) EXP") }
         events.notify(SystemMessage(
-            title: "Achievement Unlocked",
-            body: body,
-            accent: unlocked.count == 1 ? unlocked[0].color : Sys.gold,
-            confirmLabel: "Nice"
+            title: "Streak Milestone",
+            body: "\(top.days)-day streak reached. The System acknowledges your persistence. Rewards: \(rewards.joined(separator: ", ")).",
+            confirmLabel: "Claim"
         ))
     }
 
@@ -133,7 +152,8 @@ struct TodayView: View {
     private var statusStrip: some View {
         HStack(spacing: 10) {
             StatReadout(label: "Level", value: "\(progress?.level ?? 1)", systemImage: "trophy.fill")
-            StreakReadout(streak: progress?.currentStreak ?? 0)
+            StreakReadout(streak: progress?.currentStreak ?? 0,
+                          multiplier: manager.questMultiplier())
             StatReadout(label: "Today", value: "\(pointsToday)", systemImage: "bolt.fill")
         }
     }

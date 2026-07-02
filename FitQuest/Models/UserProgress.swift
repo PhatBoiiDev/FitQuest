@@ -30,6 +30,13 @@ final class UserProgress {
     /// Last calendar day a daily-login normal chest was granted.
     var lastDailyChestDate: Date?
 
+    // MARK: - Streak depth (defaults required for lightweight migration)
+    /// Calendar days (normalized) that were bridged by a shattered Chrono Shard
+    /// (streak freeze). These count as streak days when recomputing streaks.
+    var streakFreezeDates: [Date] = []
+    /// Streak milestone day-counts already claimed — each is one-time, forever.
+    var claimedStreakMilestones: [Int] = []
+
     init(totalPoints: Int = 0, currentStreak: Int = 0, longestStreak: Int = 0,
          unlockedAchievements: [String] = [], activeSetID: UUID? = nil, playerName: String = "") {
         self.totalPoints = totalPoints
