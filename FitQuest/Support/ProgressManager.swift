@@ -30,28 +30,37 @@ struct ProgressManager {
     @discardableResult
     func toggle(_ exercise: Exercise) -> DailyLog {
         let log = todayLog()
+        // Streak EXP multiplier — fixed for the whole day (see StreakSystem),
+        // so add/remove below stay symmetric no matter the toggle order.
+        let multiplier = questMultiplier()
 
         if let idx = log.completedExerciseIDs.firstIndex(of: exercise.id) {
             log.completedExerciseIDs.remove(at: idx)
-            adjustTotalPoints(by: -exercise.points)
+            adjustTotalPoints(by: -award(exercise.points, multiplier: multiplier))
         } else {
             log.completedExerciseIDs.append(exercise.id)
-            adjustTotalPoints(by: exercise.points)
+            adjustTotalPoints(by: award(exercise.points, multiplier: multiplier))
         }
 
-        log.pointsEarned = recomputePoints(for: log)
+        log.pointsEarned = recomputePoints(for: log, multiplier: multiplier)
         recomputeStreaks()
         // No synchronous save — SwiftData autosaves and MainShell saves on
         // backgrounding. Saving on every tap caused a disk-I/O frame hitch.
         return log
     }
 
+    /// Streak-multiplied EXP for a base point value. Rounded per exercise so
+    /// awarding and removing the same objective always cancel out exactly.
+    private func award(_ points: Int, multiplier: Double) -> Int {
+        Int((Double(points) * multiplier).rounded())
+    }
+
     /// Recomputes a log's points from the current exercise list (used after the
-    /// list or point values change).
-    private func recomputePoints(for log: DailyLog) -> Int {
+    /// list or point values change), applying the streak multiplier per exercise.
+    private func recomputePoints(for log: DailyLog, multiplier: Double = 1.0) -> Int {
         let exercises = (try? context.fetch(FetchDescriptor<Exercise>())) ?? []
         let pointsByID = Dictionary(uniqueKeysWithValues: exercises.map { ($0.id, $0.points) })
-        return log.completedExerciseIDs.reduce(0) { $0 + (pointsByID[$1] ?? 0) }
+        return log.completedExerciseIDs.reduce(0) { $0 + award(pointsByID[$1] ?? 0, multiplier: multiplier) }
     }
 
     private func adjustTotalPoints(by delta: Int) {
@@ -105,14 +114,14 @@ struct ProgressManager {
 
     // MARK: - Streaks
 
-    /// Rebuilds current/longest streaks from all active days. A day is "active"
-    /// once it has at least one completed exercise. The current streak counts
-    /// consecutive active days ending today (or yesterday, so it survives a day
+    /// Rebuilds current/longest streaks from all streak days. A day counts once
+    /// it has at least one completed exercise — or was bridged by a Chrono
+    /// Shard (streak freeze; see `StreakSystem`). The current streak counts
+    /// consecutive streak days ending today (or yesterday, so it survives a day
     /// that's simply not finished yet).
     func recomputeStreaks() {
-        let logs = (try? context.fetch(FetchDescriptor<DailyLog>())) ?? []
         let calendar = Calendar.current
-        let activeDays = Set(logs.filter { $0.isActive }.map { $0.date })
+        let activeDays = streakDays()
 
         // Longest run of consecutive active days, ever.
         var longest = 0
