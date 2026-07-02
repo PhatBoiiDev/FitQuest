@@ -6,7 +6,7 @@ enum PreviewData {
     @MainActor static let container: ModelContainer = {
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
         let container = try! ModelContainer(
-            for: Exercise.self, ExerciseSet.self, DailyLog.self, UserProgress.self, InventoryItem.self,
+            for: Exercise.self, ExerciseSet.self, DailyLog.self, UserProgress.self, InventoryItem.self, FoodEntry.self,
             configurations: config
         )
         let context = container.mainContext
