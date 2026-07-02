@@ -5,9 +5,15 @@ import SwiftData
 struct FitQuestApp: App {
     let container: ModelContainer
 
-    // The auth seam. To go live, swap the backend here — and nothing else changes:
-    //   AuthController(backend: SupabaseAuthBackend(url: ..., anonKey: ...))
-    @State private var auth = AuthController(backend: LocalAuthBackend())
+    // The auth seam. SupabaseAuthBackend reads credentials from Secrets.plist
+    // (see SupabaseConfig); without them, online actions surface .notConfigured
+    // and the offline path still works.
+    @State private var auth = AuthController(backend: SupabaseAuthBackend())
+
+    // The sync seam. With LocalSyncBackend this is a guaranteed no-op; to go
+    // live swap in: SyncController(backend: SupabaseSyncBackend(url: ..., anonKey: ...))
+    @State private var sync = SyncController(backend: LocalSyncBackend())
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         do {
@@ -22,11 +28,22 @@ struct FitQuestApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MainShell()
+            AuthGateView()
                 .environment(auth)
+                .environment(sync)
                 .task { await auth.restore() }
+                .onOpenURL { url in
+                    Task { await auth.handleOpenURL(url) }
+                }
                 .systemEventHost()
                 .preferredColorScheme(.dark)
+                .onChange(of: scenePhase) { _, phase in
+                    // Cloud sync on foreground/background. No-op unless a real
+                    // sync backend is active AND a user is signed in.
+                    if phase == .active || phase == .background {
+                        sync.syncIfSignedIn(auth, container: container)
+                    }
+                }
         }
         .modelContainer(container)
     }
@@ -101,11 +118,13 @@ struct MainShell: View {
             SoundManager.shared.start()
             if hasOnboarded {
                 grantDailyChestIfNeeded()
+                checkStreakProtection()
                 scheduleWelcomeBack()
             }
         }
         .onChange(of: scenePhase) { old, new in
             if new == .active && old == .background && hasOnboarded {
+                checkStreakProtection()
                 scheduleWelcomeBack()
             }
             // Persist durably when leaving the foreground (we skip per-tap saves
@@ -142,6 +161,21 @@ struct MainShell: View {
             }
         }
         lastLevel = newLevel
+    }
+
+    /// Day-rollover streak guard: if exactly one day was missed and a Chrono
+    /// Shard is held, it shatters to preserve the streak (see `StreakSystem`),
+    /// announced System-style. Longer gaps break the streak silently.
+    private func checkStreakProtection() {
+        guard let event = ProgressManager(context: context).evaluateStreakProtection() else { return }
+        // Land after the welcome-back line so this note is the one left showing.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) {
+            events.notify(SystemMessage(
+                title: "Streak Preserved",
+                body: "A Chrono Shard shattered to preserve your \(event.preservedStreak)-day streak. Shards remaining: \(event.shardsRemaining).",
+                confirmLabel: "Understood"
+            ))
+        }
     }
 
     /// Grants one Normal chest on the first open of each calendar day.

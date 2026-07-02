@@ -7,6 +7,10 @@ struct SystemPanel<Content: View>: View {
     var title: String?
     var accent: Color = Sys.accent
     var animateOpen: Bool = true
+    /// Ambient-life level (see `SystemPanelStyle`). `.standard` keeps the
+    /// panel at exactly one animated Canvas pass; `.prominent` adds edge
+    /// motes to that same pass; `.quiet` drops animation entirely.
+    var style: SystemPanelStyle = .standard
     @ViewBuilder var content: () -> Content
 
     @State private var appeared = false
@@ -24,7 +28,8 @@ struct SystemPanel<Content: View>: View {
                 DotGridTexture().clipShape(RoundedRectangle(cornerRadius: 4))
             }
         }
-        .overlay(scanlines)
+        .overlay(liveLayer)
+        .overlay(borderTexture)
         .overlay(border)
         .overlay(CornerBrackets(length: 16).stroke(accent, lineWidth: 2).systemGlow(accent, radius: 6))
         .overlay(flareLine)
@@ -66,9 +71,29 @@ struct SystemPanel<Content: View>: View {
             .systemGlow(accent, radius: 4, intensity: 0.5)
     }
 
-    private var scanlines: some View {
-        ScanlineOverlay()
-            .clipShape(RoundedRectangle(cornerRadius: 4))
+    /// The single animated pass: scan band + border shimmer (+ edge motes
+    /// when `.prominent`). `.quiet` panels render no animation at all.
+    @ViewBuilder private var liveLayer: some View {
+        if style != .quiet {
+            PanelLiveOverlay(accent: accent,
+                             showMotes: style == .prominent,
+                             seedText: title)
+                .clipShape(RoundedRectangle(cornerRadius: 4))
+                .allowsHitTesting(false)
+        }
+    }
+
+    /// Static border texture: a whisper-faint inner hairline inset plus
+    /// segmented tick marks along the top/bottom edges. Costs ~nothing.
+    private var borderTexture: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 3)
+                .inset(by: 3.5)
+                .stroke(accent.opacity(0.10), lineWidth: 0.5)
+            PanelEdgeTicks()
+                .stroke(accent.opacity(0.22), lineWidth: 1)
+        }
+        .allowsHitTesting(false)
     }
 
     /// A bright horizontal line that flashes across as the window opens.

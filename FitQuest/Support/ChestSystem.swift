@@ -8,7 +8,9 @@ enum ChestType: String, Codable, CaseIterable {
 
     var title: String { self == .normal ? "Normal Chest" : "Special Chest" }
     var icon: String { self == .normal ? "shippingbox.fill" : "gift.fill" }
-    var color: Color { self == .normal ? Sys.accent : Sys.accentBright }
+    /// Normal chest stays System blue; the Special chest carries the arcane
+    /// purple (it is the rarer drop source). One-line revert: `Sys.accent`.
+    var color: Color { self == .normal ? Sys.accent : Sys.arcane }
 
     /// Relative drop weights per tier. The distribution leans toward the
     /// uncommon (D/C) tiers, and the rare tiers (B/A/S) are deliberately scarce.
@@ -65,6 +67,8 @@ struct ChestSystem {
         let id = item.id
         let descriptor = FetchDescriptor<InventoryItem>(predicate: #Predicate { $0.itemID == id })
         if let existing = try? context.fetch(descriptor).first {
+            // Respect the item's stack cap (extra drops are simply lost).
+            if let cap = item.maxStack, existing.count >= cap { return false }
             existing.count += 1
             return false
         }

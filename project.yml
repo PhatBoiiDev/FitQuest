@@ -11,6 +11,10 @@ settings:
     SWIFT_VERSION: "5.9"
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    from: 2.0.0
 targets:
   FitQuest:
     type: application
@@ -18,6 +22,32 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: FitQuest
+        excludes:
+          # Secrets.plist is gitignored + copied by the script phase below (so
+          # the project still builds when it's absent). The .example is a template.
+          - "Backend/Secrets.plist"
+          - "Backend/Secrets.example.plist"
+    dependencies:
+      - package: Supabase
+        product: Supabase
+    # Bundle Backend/Secrets.plist only if the developer has created one —
+    # a missing file must not fail the build (app then runs in offline mode).
+    postBuildScripts:
+      - name: Copy Secrets.plist (optional)
+        basedOnDependencyAnalysis: false
+        script: |
+          SECRETS="$SRCROOT/FitQuest/Backend/Secrets.plist"
+          DEST="$BUILT_PRODUCTS_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
+          if [ -f "$SECRETS" ]; then
+            cp "$SECRETS" "$DEST/Secrets.plist"
+          fi
+    info:
+      path: FitQuest/Resources/Info.plist
+      properties:
+        # Custom URL scheme for the Supabase OAuth redirect (fitquest://auth-callback).
+        CFBundleURLTypes:
+          - CFBundleURLName: com.PhatBoii.fitquest.auth
+            CFBundleURLSchemes: [fitquest]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.PhatBoii.fitquest
