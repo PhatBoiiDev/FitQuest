@@ -101,11 +101,13 @@ struct MainShell: View {
             SoundManager.shared.start()
             if hasOnboarded {
                 grantDailyChestIfNeeded()
+                checkStreakProtection()
                 scheduleWelcomeBack()
             }
         }
         .onChange(of: scenePhase) { old, new in
             if new == .active && old == .background && hasOnboarded {
+                checkStreakProtection()
                 scheduleWelcomeBack()
             }
             // Persist durably when leaving the foreground (we skip per-tap saves
@@ -142,6 +144,21 @@ struct MainShell: View {
             }
         }
         lastLevel = newLevel
+    }
+
+    /// Day-rollover streak guard: if exactly one day was missed and a Chrono
+    /// Shard is held, it shatters to preserve the streak (see `StreakSystem`),
+    /// announced System-style. Longer gaps break the streak silently.
+    private func checkStreakProtection() {
+        guard let event = ProgressManager(context: context).evaluateStreakProtection() else { return }
+        // Land after the welcome-back line so this note is the one left showing.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) {
+            events.notify(SystemMessage(
+                title: "Streak Preserved",
+                body: "A Chrono Shard shattered to preserve your \(event.preservedStreak)-day streak. Shards remaining: \(event.shardsRemaining).",
+                confirmLabel: "Understood"
+            ))
+        }
     }
 
     /// Grants one Normal chest on the first open of each calendar day.

@@ -6,17 +6,10 @@ struct StreakFlame: View {
     let streak: Int
     var size: CGFloat = 26
 
-    /// Visual tier 0...5 from the streak length.
-    private var tier: Int {
-        switch streak {
-        case 0:       return 0
-        case 1...2:   return 1
-        case 3...6:   return 2
-        case 7...13:  return 3
-        case 14...29: return 4
-        default:      return 5
-        }
-    }
+    /// Visual tier 0...5 from the streak length. Shared with the streak EXP
+    /// multiplier (see `StreakSystem`) so the flame levels up when the
+    /// multiplier does.
+    private var tier: Int { StreakSystem.tier(for: streak) }
 
     private var colors: [Color] {
         // Uniform blue; only the alpha (a brightness cue, not hue/saturation)
@@ -73,9 +66,11 @@ struct StreakFlame: View {
     }
 }
 
-/// Status readout whose icon is the live `StreakFlame`.
+/// Status readout whose icon is the live `StreakFlame`. Optionally shows the
+/// streak EXP multiplier in effect for today's quest (dimmed while ×1).
 struct StreakReadout: View {
     let streak: Int
+    var multiplier: Double? = nil
 
     var body: some View {
         VStack(spacing: 2) {
@@ -91,6 +86,14 @@ struct StreakReadout: View {
                 .systemGlow(streak > 0 ? Sys.gold : .clear, radius: 6)
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
+            if let multiplier {
+                Text("\(StreakSystem.multiplierLabel(multiplier)) EXP")
+                    .font(Sys.mono(9, weight: .semibold))
+                    .tracking(0.5)
+                    .foregroundStyle(Sys.accent.opacity(multiplier > 1 ? 0.9 : 0.4))
+                    .systemGlow(Sys.accent, radius: multiplier > 1 ? 3 : 0,
+                                intensity: multiplier > 1 ? 0.5 : 0)
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)

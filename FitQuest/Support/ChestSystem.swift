@@ -65,6 +65,8 @@ struct ChestSystem {
         let id = item.id
         let descriptor = FetchDescriptor<InventoryItem>(predicate: #Predicate { $0.itemID == id })
         if let existing = try? context.fetch(descriptor).first {
+            // Respect the item's stack cap (extra drops are simply lost).
+            if let cap = item.maxStack, existing.count >= cap { return false }
             existing.count += 1
             return false
         }
