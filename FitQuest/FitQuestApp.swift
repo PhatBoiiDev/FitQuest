@@ -9,6 +9,11 @@ struct FitQuestApp: App {
     //   AuthController(backend: SupabaseAuthBackend(url: ..., anonKey: ...))
     @State private var auth = AuthController(backend: LocalAuthBackend())
 
+    // The sync seam. With LocalSyncBackend this is a guaranteed no-op; to go
+    // live swap in: SyncController(backend: SupabaseSyncBackend(url: ..., anonKey: ...))
+    @State private var sync = SyncController(backend: LocalSyncBackend())
+    @Environment(\.scenePhase) private var scenePhase
+
     init() {
         do {
             container = try ModelContainer(
@@ -24,9 +29,17 @@ struct FitQuestApp: App {
         WindowGroup {
             MainShell()
                 .environment(auth)
+                .environment(sync)
                 .task { await auth.restore() }
                 .systemEventHost()
                 .preferredColorScheme(.dark)
+                .onChange(of: scenePhase) { _, phase in
+                    // Cloud sync on foreground/background. No-op unless a real
+                    // sync backend is active AND a user is signed in.
+                    if phase == .active || phase == .background {
+                        sync.syncIfSignedIn(auth, container: container)
+                    }
+                }
         }
         .modelContainer(container)
     }
