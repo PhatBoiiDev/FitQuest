@@ -11,6 +11,17 @@ enum Sys {
     static let accent = Color(red: 0.10, green: 0.78, blue: 1.00)      // #1AC7FF
     /// Kept as an alias of `accent` (same hue/saturation) — no separate bright blue.
     static let accentBright = accent
+
+    /// The single accent purple — Solo Leveling "monarch/mana" arcane violet.
+    /// Same rule as `accent`: exactly ONE purple in the whole app; emphasis
+    /// comes only from opacity/glow, never a different purple.
+    ///
+    /// WHAT IS PURPLE TODAY (the full list — each is a one-line revert):
+    ///   • A- and S-rank item tier color        → ItemTier.color   (Models/Item.swift)
+    ///   • Special chest icon/accents            → ChestType.color  (Support/ChestSystem.swift)
+    /// Everything else (chrome, panels, buttons, tab bar, stats, normal chest,
+    /// E–B tiers) stays `accent` blue.
+    static let arcane = Color(red: 0.65, green: 0.30, blue: 1.00)      // #A64DFF
     /// Deep electric blue for fills and shadows.
     static let deepBlue = Color(red: 0.02, green: 0.20, blue: 0.42)
     // Temporarily aliased to the accent blue (palette is blue/black only for now);
