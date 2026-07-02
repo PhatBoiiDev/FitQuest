@@ -16,6 +16,7 @@
 		1F7ABB6986D81E2606CE5847 /* Achievements.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9EFA1B418A4B2521C718D5 /* Achievements.swift */; };
 		215C5D67D43AB3137F156F3F /* ProgressManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD5B1A3A6F19CF663ED43A5F /* ProgressManager.swift */; };
 		218785D74F34C5E37F1DA50B /* SystemButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CCF69ABCD41D7BBC91B293A /* SystemButton.swift */; };
+		225F0486D6F8003C1FDC92A5 /* PanelAtmosphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = 379B9CDE99D328CF804891EB /* PanelAtmosphere.swift */; };
 		231563906B7F54170C7DC255 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34DB81EF459150ED4134B9B /* TodayView.swift */; };
 		245959EFD0CCC3A7069A85D0 /* UserProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 705CE624DEDE9322BC2119E1 /* UserProgress.swift */; };
 		32ECE60F0E8695CD92E3B9D6 /* SyncReconciler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C85D1DF2B3D4F2DA5D2134E6 /* SyncReconciler.swift */; };
@@ -71,6 +72,7 @@
 		1FE05D7E698E2F654452298B /* FitQuest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FitQuest.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		23B521EEEE7AAB03C18DAD58 /* InventoryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryItem.swift; sourceTree = "<group>"; };
 		26F6F45F3BF5DB2851E7380B /* SystemTextures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemTextures.swift; sourceTree = "<group>"; };
+		379B9CDE99D328CF804891EB /* PanelAtmosphere.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelAtmosphere.swift; sourceTree = "<group>"; };
 		3DCC4906E4C3BE6E05EB1EA4 /* SystemComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemComponents.swift; sourceTree = "<group>"; };
 		43A358479E0884624E5F555A /* ProgressDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressDashboardView.swift; sourceTree = "<group>"; };
 		4D15BA2B5BFF2ABCF144929D /* SeedData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeedData.swift; sourceTree = "<group>"; };
@@ -204,6 +206,7 @@
 				BDFC0B0FBDAB3B4BBE2EF2C1 /* CompletionEffects.swift */,
 				8E1EBF9843FA78160709B77F /* HologramFigure.swift */,
 				12F7B6C0688C805C54002BAE /* LevelUpOverlay.swift */,
+				379B9CDE99D328CF804891EB /* PanelAtmosphere.swift */,
 				F6A8116113DD3AA50CCBB6D6 /* ParticleField.swift */,
 				69C16709653E1487D270953E /* SoundManager.swift */,
 				0C84EB51573CDF6CED1B7946 /* StreakFlame.swift */,
@@ -351,6 +354,7 @@
 				AFF434769C51223290965FF8 /* LevelUpOverlay.swift in Sources */,
 				DF409FACF263821DC17BE5D0 /* LocalAuthBackend.swift in Sources */,
 				E9BB8C085321651B2D569758 /* OnboardingView.swift in Sources */,
+				225F0486D6F8003C1FDC92A5 /* PanelAtmosphere.swift in Sources */,
 				1114A71677569B8C228831AC /* ParticleField.swift in Sources */,
 				85F5112A4305E0E88CC2A445 /* PreviewData.swift in Sources */,
 				11436C305C390114976090A6 /* ProgressDashboardView.swift in Sources */,

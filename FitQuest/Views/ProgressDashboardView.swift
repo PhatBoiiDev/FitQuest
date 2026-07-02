@@ -78,7 +78,7 @@ struct ProgressDashboardView: View {
     private var availablePoints: Int { progress?.availableStatPoints ?? 0 }
 
     private var identityPanel: some View {
-        SystemPanel(title: "Player") {
+        SystemPanel(title: "Player", style: .prominent) {
             VStack(spacing: 14) {
                 // Figure + basic info (info spread to match the figure height)
                 HStack(alignment: .top, spacing: 16) {

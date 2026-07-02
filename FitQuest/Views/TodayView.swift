@@ -159,7 +159,7 @@ struct TodayView: View {
     }
 
     private var questPanel: some View {
-        SystemPanel(title: "Objectives") {
+        SystemPanel(title: "Objectives", style: .prominent) {
             VStack(alignment: .leading, spacing: 14) {
                 // Progress meter
                 VStack(alignment: .leading, spacing: 6) {

@@ -57,7 +57,7 @@ struct ChestOpenOverlay: View {
     // MARK: - Step 2: the item + summary
 
     private var revealPanel: some View {
-        SystemPanel(title: "Reward Acquired", accent: tierColor) {
+        SystemPanel(title: "Reward Acquired", accent: tierColor, style: .prominent) {
             VStack(spacing: 14) {
                 Text("\(reward.tier.rawValue)-RANK")
                     .font(Sys.mono(12, weight: .bold)).tracking(4)
