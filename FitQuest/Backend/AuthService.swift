@@ -41,6 +41,14 @@ protocol AuthBackend {
     func signIn(email: String, password: String) async throws -> AuthUser
     func signInWithGoogle() async throws -> AuthUser
     func signOut() async throws
+    /// Handle an auth deep link (OAuth redirect / magic link). Returns the
+    /// signed-in user if the URL completed a sign-in, else nil.
+    func handleOpenURL(_ url: URL) async -> AuthUser?
+}
+
+extension AuthBackend {
+    /// Most backends don't use deep links — default no-op.
+    func handleOpenURL(_ url: URL) async -> AuthUser? { nil }
 }
 
 // MARK: - What the UI talks to
@@ -89,6 +97,13 @@ final class AuthController {
     func signOut() async {
         try? await backend.signOut()
         status = .signedOut
+    }
+
+    /// Forward auth deep links (fitquest://auth-callback) to the backend.
+    func handleOpenURL(_ url: URL) async {
+        if let user = await backend.handleOpenURL(url) {
+            status = .signedIn(user)
+        }
     }
 
     private func run(_ work: () async throws -> AuthUser) async rethrows {
