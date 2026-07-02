@@ -22,6 +22,7 @@
 		245959EFD0CCC3A7069A85D0 /* UserProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 705CE624DEDE9322BC2119E1 /* UserProgress.swift */; };
 		32ECE60F0E8695CD92E3B9D6 /* SyncReconciler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C85D1DF2B3D4F2DA5D2134E6 /* SyncReconciler.swift */; };
 		35FD6729B4E5F28247043742 /* SystemPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C84152BBEBB97EAB886A1E48 /* SystemPanel.swift */; };
+		41E41EB1FCAAA5A1EF68A62E /* CalorieTrackerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C205856820FABE68553D806B /* CalorieTrackerView.swift */; };
 		5254374FC43928057134CA90 /* openMenu.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 55576E3A5E138FDDF93D88CA /* openMenu.mp3 */; };
 		5509C0BC70409843B9651CD7 /* tap.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 51802058B4A05A10CE1A9861 /* tap.mp3 */; };
 		57572E556D6D2255774BEBC1 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7953CEF0B246CBB00A9D235 /* LoginView.swift */; };
@@ -56,6 +57,7 @@
 		E2C6FCF8E19884979E4CE18B /* levelUp.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 919D8ADFFD851CD837659273 /* levelUp.mp3 */; };
 		E9BB8C085321651B2D569758 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E558E5653408ED9428A51A3B /* OnboardingView.swift */; };
 		EB95A8F0DCE3030DCE830A31 /* TypewriterText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B0BB0A2A9A78B6948F0C524 /* TypewriterText.swift */; };
+		EBDD408B06C678CE359189FC /* FoodEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29634FA56ACB44F30E772D27 /* FoodEntry.swift */; };
 		F0EAB8023E97F01A52BDF913 /* StreakSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A67B00F01215E1C8C9070DA2 /* StreakSystem.swift */; };
 		F2A16952B38C44D50B0CA1E1 /* SystemComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DCC4906E4C3BE6E05EB1EA4 /* SystemComponents.swift */; };
 		F3C81C71A7CBC7BDA5D85B12 /* FitQuestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCBAF3CEF28409837528C05E /* FitQuestApp.swift */; };
@@ -75,6 +77,7 @@
 		1FE05D7E698E2F654452298B /* FitQuest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = FitQuest.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		23B521EEEE7AAB03C18DAD58 /* InventoryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryItem.swift; sourceTree = "<group>"; };
 		26F6F45F3BF5DB2851E7380B /* SystemTextures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemTextures.swift; sourceTree = "<group>"; };
+		29634FA56ACB44F30E772D27 /* FoodEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoodEntry.swift; sourceTree = "<group>"; };
 		379B9CDE99D328CF804891EB /* PanelAtmosphere.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelAtmosphere.swift; sourceTree = "<group>"; };
 		3DCC4906E4C3BE6E05EB1EA4 /* SystemComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemComponents.swift; sourceTree = "<group>"; };
 		43A358479E0884624E5F555A /* ProgressDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressDashboardView.swift; sourceTree = "<group>"; };
@@ -108,6 +111,7 @@
 		BAD1E8CB34F1EA0053A48E27 /* items_README.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = items_README.txt; sourceTree = "<group>"; };
 		BDFC0B0FBDAB3B4BBE2EF2C1 /* CompletionEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletionEffects.swift; sourceTree = "<group>"; };
 		C1D61B98BD2AC6DFA13F196F /* items.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = items.json; sourceTree = "<group>"; };
+		C205856820FABE68553D806B /* CalorieTrackerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalorieTrackerView.swift; sourceTree = "<group>"; };
 		C84152BBEBB97EAB886A1E48 /* SystemPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemPanel.swift; sourceTree = "<group>"; };
 		C85D1DF2B3D4F2DA5D2134E6 /* SyncReconciler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncReconciler.swift; sourceTree = "<group>"; };
 		C962409A95CEB8B17298EC64 /* README.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = README.txt; sourceTree = "<group>"; };
@@ -160,6 +164,7 @@
 				74CE71CCC6010F14907111CF /* DailyLog.swift */,
 				74A48C2A7577826916447E4B /* Exercise.swift */,
 				B121332E7F69CE1F4E83AA79 /* ExerciseSet.swift */,
+				29634FA56ACB44F30E772D27 /* FoodEntry.swift */,
 				23B521EEEE7AAB03C18DAD58 /* InventoryItem.swift */,
 				87EAD00752DC2DDF66E10781 /* Item.swift */,
 				705CE624DEDE9322BC2119E1 /* UserProgress.swift */,
@@ -258,6 +263,7 @@
 		E2B391E29E5B7BFD71C59499 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				C205856820FABE68553D806B /* CalorieTrackerView.swift */,
 				A7953CEF0B246CBB00A9D235 /* LoginView.swift */,
 				E558E5653408ED9428A51A3B /* OnboardingView.swift */,
 				43A358479E0884624E5F555A /* ProgressDashboardView.swift */,
@@ -388,6 +394,7 @@
 			files = (
 				1F7ABB6986D81E2606CE5847 /* Achievements.swift in Sources */,
 				D689270B9C97A44CF6F6CA79 /* AuthService.swift in Sources */,
+				41E41EB1FCAAA5A1EF68A62E /* CalorieTrackerView.swift in Sources */,
 				01B8401A0409E5FABB7CE4B9 /* ChestOpenOverlay.swift in Sources */,
 				CC824A89E149C168613BCCCA /* ChestSystem.swift in Sources */,
 				7C752A98B0C3338BA479CE1B /* CompletionEffects.swift in Sources */,
@@ -395,6 +402,7 @@
 				BBE8FCF4FE0A537424564434 /* Exercise.swift in Sources */,
 				FA8EAB75FC885BD1F564B969 /* ExerciseSet.swift in Sources */,
 				F3C81C71A7CBC7BDA5D85B12 /* FitQuestApp.swift in Sources */,
+				EBDD408B06C678CE359189FC /* FoodEntry.swift in Sources */,
 				7A190CE2E8DD5648453B12DA /* HologramFigure.swift in Sources */,
 				D0309B2EA9132E944F953336 /* InventoryItem.swift in Sources */,
 				9E5BFE741DC661A4826C2FE6 /* Item.swift in Sources */,

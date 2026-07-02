@@ -18,7 +18,7 @@ struct FitQuestApp: App {
     init() {
         do {
             container = try ModelContainer(
-                for: Exercise.self, ExerciseSet.self, DailyLog.self, UserProgress.self, InventoryItem.self
+                for: Exercise.self, ExerciseSet.self, DailyLog.self, UserProgress.self, InventoryItem.self, FoodEntry.self
             )
         } catch {
             fatalError("Failed to create ModelContainer: \(error)")
@@ -50,10 +50,22 @@ struct FitQuestApp: App {
 }
 
 enum SystemTab: String, CaseIterable, Identifiable {
-    case today, status
+    case today, intake, status
     var id: String { rawValue }
-    var title: String { self == .today ? "Quest" : "Status" }
-    var icon: String { self == .today ? "checklist" : "chart.bar.doc.horizontal.fill" }
+    var title: String {
+        switch self {
+        case .today:  return "Quest"
+        case .intake: return "Fuel"
+        case .status: return "Status"
+        }
+    }
+    var icon: String {
+        switch self {
+        case .today:  return "checklist"
+        case .intake: return "fork.knife"
+        case .status: return "chart.bar.doc.horizontal.fill"
+        }
+    }
 }
 
 /// Root scene: the void + ambient particles behind a window that swaps between
@@ -81,6 +93,7 @@ struct MainShell: View {
                 ZStack {
                     switch tab {
                     case .today:  TodayView(openRoutine: { routineOpen = true })
+                    case .intake: CalorieTrackerView()
                     case .status: ProgressDashboardView()
                     }
                 }
@@ -207,6 +220,8 @@ struct SystemTabBar: View {
                         Text(item.title.uppercased())
                             .font(Sys.mono(12, weight: .bold))
                             .tracking(2)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
